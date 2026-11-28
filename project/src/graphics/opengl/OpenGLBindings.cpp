@@ -764,14 +764,24 @@ namespace lime {
 
 	void lime_gl_clear_depth (float depth) {
 
+		#if defined (LIME_GLAD) && defined (LIME_OPENGL_GL)
 		glClearDepth (depth);
+		#else
+		// GLES has no glClearDepth, only glClearDepthf
+		glClearDepthf (depth);
+		#endif
 
 	}
 
 
 	HL_PRIM void HL_NAME(hl_gl_clear_depth) (float depth) {
 
+		#if defined (LIME_GLAD) && defined (LIME_OPENGL_GL)
 		glClearDepth (depth);
+		#else
+		// GLES has no glClearDepth, only glClearDepthf
+		glClearDepthf (depth);
+		#endif
 
 	}
 
