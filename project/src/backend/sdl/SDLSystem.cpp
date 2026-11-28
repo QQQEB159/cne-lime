@@ -56,15 +56,16 @@ namespace lime {
 	}
 
 
+	// On Android the real implementation lives in src/system/JNI.cpp (which is only
+	// compiled for that target). Defining it here as well produced a duplicate symbol
+	// at link time (ld.lld: duplicate symbol lime::JNI::GetEnv()).
+	#ifndef ANDROID
 	void *JNI::GetEnv () {
 
-		#ifdef ANDROID
-		return SDL_GetAndroidJNIEnv ();
-		#else
 		return 0;
-		#endif
 
 	}
+	#endif
 
 
 	bool System::GetAllowScreenTimeout () {
