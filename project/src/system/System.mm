@@ -194,7 +194,9 @@ namespace lime {
 	char* System::GetPlatformVersion () {
 
 		#ifdef IPHONE
-		return [[[UIDevice currentDevice] systemVersion] UTF8String];
+		// UTF8String is declared NS_RETURNS_INNER_POINTER (const char*); newer Xcode
+		// clang rejects dropping the const implicitly, so cast explicitly.
+		return const_cast<char*>([[[UIDevice currentDevice] systemVersion] UTF8String]);
 		#else
 		return NULL;
 		#endif
