@@ -182,7 +182,13 @@ namespace lime {
 
 				// Setup Platform/Renderer backends
 				ImGui_ImplSDL3_InitForOpenGL(sdlWindow, context);
+				// Embedded GL only accepts ES shaders, so the desktop GLSL 150 string
+				// fails to compile there and trips imgui's assert on the first frame.
+				#if defined(ANDROID) || defined(IPHONE) || defined(APPLETV)
+				ImGui_ImplOpenGL3_Init("#version 300 es");
+				#else
 				ImGui_ImplOpenGL3_Init("#version 150");
+				#endif
 			}
 			#endif
 
