@@ -57,6 +57,12 @@ class Application extends Module
 	public var onUpdate = new Event<Float->Void>();
 
 	/**
+		Dispatched at the end of each frame, after the last window has been
+		rendered and presented. Work that must not delay the present goes here.
+	**/
+	public var onFrameEnd = new Event<Void->Void>();
+
+	/**
 		Dispatched when a new window has been created by this application
 	**/
 	public var onCreateWindow = new Event<Window->Void>();
@@ -89,6 +95,11 @@ class Application extends Module
 		A list of active Window instances associated with this Application
 	**/
 	public var windows(get, never):Array<Window>;
+
+	/**
+		The window that are used for rendering currently.
+	**/
+	public var currentRenderingWindow:Window;
 
 	@:noCompletion private var __backend:ApplicationBackend;
 	@:noCompletion private var __preloader:Preloader;

@@ -642,7 +642,7 @@ namespace lime {
 
 					SDL_CaptureMouse (true);
 
-					float density = GetPixelDensity (event->motion.windowID);
+					float density = GetPixelDensity (event->button.windowID);
 					mouseEvent.type = MOUSE_DOWN;
 					mouseEvent.button = event->button.button - 1;
 					mouseEvent.x = event->button.x * density;
@@ -654,7 +654,7 @@ namespace lime {
 
 					SDL_CaptureMouse (false);
 
-					float density = GetPixelDensity (event->motion.windowID);
+					float density = GetPixelDensity (event->button.windowID);
 					mouseEvent.type = MOUSE_UP;
 					mouseEvent.button = event->button.button - 1;
 					mouseEvent.x = event->button.x * density;
@@ -664,19 +664,21 @@ namespace lime {
 
 				} case SDL_EVENT_MOUSE_WHEEL:
 
-					mouseEvent.type = MOUSE_WHEEL;
+					float wheelX = event->wheel.x;
+					float wheelY = event->wheel.y;
+
+					if (wheelX == 0.0f && wheelY == 0.0f) return;
 
 					if (event->wheel.direction == SDL_MOUSEWHEEL_FLIPPED) {
 
-						mouseEvent.x = -event->wheel.x;
-						mouseEvent.y = -event->wheel.y;
-
-					} else {
-
-						mouseEvent.x = event->wheel.x;
-						mouseEvent.y = event->wheel.y;
+						wheelX = -wheelX;
+						wheelY = -wheelY;
 
 					}
+
+					mouseEvent.type = MOUSE_WHEEL;
+					mouseEvent.x = wheelX;
+					mouseEvent.y = wheelY;
 					break;
 
 			}
@@ -926,6 +928,10 @@ namespace lime {
 			#ifdef LIME_IMGUI
 			imguiRender();
 			#endif
+
+			applicationEvent.type = FRAME_END;
+			applicationEvent.deltaTime = 0.0;
+			ApplicationEvent::Dispatch (&applicationEvent);
 		}
 
 		// Measure the total duration of the current frame (update + render)
